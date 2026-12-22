@@ -1,0 +1,988 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+:root {
+    --bg-color: #081b29;
+    /* rengi bir değişkene atadık */
+    --second-bg-color: #112e42;
+    --text-bg-color: #ededed;
+    --main-bg-color: #00abf0;
+    /* Fotoğrafın arkasındaki daire */
+    --foto-zemin: radial-gradient(circle at 50% 36%, #3f8fb3 0, #1f5f80 34%, #123d56 70%, #0d2c40 100%);
+}
+
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-bg-color);
+    font-size: 1.6rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 { line-height: 1.25; }
+
+i.bx { font-family: 'boxicons' !important; }
+
+:focus-visible { outline: .2rem solid #fff; outline-offset: .3rem; }
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 9%;
+    background: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.header.sticky {
+    background: var(--bg-color);
+}
+
+.logo {
+    position: relative;
+    font-size: 3rem;
+    color: var(--text-bg-color);
+    font-weight: 600;
+
+}
+
+
+.navbar {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+
+}
+
+.navbar a {
+    font-size: 1.6rem;
+    color: var(--text-bg-color);
+    font-weight: 500;
+    margin-left: 3.2vw;
+    transition: .3s;
+
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--main-bg-color);
+}
+
+#menu-icon {
+    position: relative;
+    font-size: 3.5rem;
+    color: var(--text-bg-color);
+    background: none;
+    cursor: pointer;
+    display: none;
+}
+
+section {
+    min-height: 100vh;
+    padding: 11rem 9% 8rem;
+    isolation: isolate;
+    position: relative;
+    --dolgu: var(--second-bg-color);
+}
+
+/* Açık lacivert bölümler: kutuların üzerine gelince koyu renk dolar */
+.acik {
+    background: var(--second-bg-color);
+    --dolgu: var(--bg-color);
+}
+
+.home {
+    display: flex;
+    align-items: center;
+    padding: 0 9%;
+
+}
+
+.home-content {
+    width: 50%;
+    max-width: 66rem;
+    z-index: 99;
+}
+
+.home-content h1 {
+    position: relative;
+    display: inline-block;
+    font-size: clamp(3.8rem, 4.1vw, 5.6rem);
+    font-weight: 700;
+}
+
+.home-content .text-animate {
+    position: relative;
+    width: fit-content;
+    margin-top: .6rem;
+}
+
+.home-content .text-animate h3 {
+    font-size: clamp(2rem, 2.05vw, 2.8rem);
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: .7px var(--main-bg-color);
+    /* içi boş yazı, soldan sağa mavi dolar */
+    background: linear-gradient(var(--main-bg-color), var(--main-bg-color)) no-repeat 0 0 / 0 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: homeBgText 6s linear infinite;
+    animation-delay: 2s;
+}
+
+.home-content .text-animate h3::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left:0px;
+    width: 0;
+    height: 100%;
+    border-right: 2px solid var(--main-bg-color);
+    z-index: -1;
+    animation: homeCursorText 6s linear infinite;
+    animation-delay: 2s;
+}
+
+.home-content p {
+    position: relative;
+    font-size: 1.7rem;
+    max-width: 58rem;
+    margin: 2rem 0 4rem;
+}
+
+.btn-box {
+    position: relative;
+    display: flex;
+    gap: 2rem;
+    width: fit-content;
+    height: 5rem;
+
+}
+
+.btn-box .btn {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 16rem;
+    padding: 0 2rem;
+    height: 100%;
+    background: var(--main-bg-color);
+    border: .2rem solid var(--main-bg-color);
+    border-radius: 8rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--bg-color);
+    z-index: 1;
+    overflow: hidden;
+}
+
+.btn-box .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: white;
+    z-index: -1;
+    transition: .5s;
+}
+
+.btn-box .btn:hover::before {
+
+    width: 100%;
+}
+
+.home-sci {
+    position: absolute;
+    bottom: 4rem;
+    display: flex;
+    gap: 1.2rem;
+}
+
+.home-sci a {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    background: transparent;
+    border: .2rem solid var(--main-bg-color);
+    border-radius: 50%;
+    font-size: 2.3rem;
+    color: var(--main-bg-color);
+    z-index: 1;
+    overflow: hidden;
+
+}
+
+.home-sci a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: white;
+    z-index: -1;
+    transition: .5s;
+}
+
+.home-sci a:hover::before {
+    width: 100%;
+}
+
+/* Fotoğraf: mavi daire içinde, çevresinde dönen halka */
+.home-image {
+    position: absolute;
+    top: 7rem;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.cerceve {
+    position: relative;
+    width: min(38vw, 68vh, 60rem);
+    aspect-ratio: 1;
+}
+
+.daire {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--foto-zemin);
+}
+
+.daire img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.halka {
+    position: absolute;
+    inset: -2.4rem;
+    border-radius: 50%;
+    border: .3rem solid transparent;
+    border-top-color: var(--main-bg-color);
+    border-bottom-color: var(--main-bg-color);
+    animation: orbit 14s linear infinite;
+}
+
+.rozet {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 6.4rem;
+    height: 6.4rem;
+    border-radius: 50%;
+    border: .2rem solid var(--main-bg-color);
+    background: var(--bg-color);
+    color: var(--main-bg-color);
+    font-size: 3rem;
+}
+
+.r1 { left: 1%; top: 12%; }
+.r2 { right: -2%; top: 24%; }
+.r3 { left: 4%; bottom: 8%; }
+
+.about {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.heading {
+    position: relative;
+    font-size: clamp(3.6rem, 4vw, 5rem);
+    font-weight: 700;
+    text-align: center;
+}
+
+span {
+    color: var(--main-bg-color);
+}
+
+/* Dönen halkalı yuvarlak fotoğraf */
+.about-img {
+    position: relative;
+    width: 26rem;
+    height: 26rem;
+    margin-top: 1rem;
+}
+
+.about-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    border-radius: 50%;
+    border: .2rem solid var(--main-bg-color);
+    background: var(--foto-zemin);
+}
+
+.about-img .circle-spin {
+    position: absolute;
+    inset: -1.2rem;
+    border-radius: 50%;
+    border-top: .3rem solid var(--main-bg-color);
+    border-bottom: .3rem solid var(--main-bg-color);
+    animation: orbit 8.5s linear infinite;
+}
+
+.about-content {
+    max-width: 78rem;
+    text-align: center;
+}
+
+.about-content h3 {
+    font-size: 2.6rem;
+    margin-bottom: 1.6rem;
+}
+
+.about-content p {
+    font-size: 1.7rem;
+    line-height: 1.8;
+    color: #c9d6df;
+    text-wrap: pretty;
+}
+
+.about-content .giris {
+    font-size: clamp(1.9rem, 1.6vw, 2.2rem);
+    line-height: 1.6;
+    font-weight: 500;
+    color: var(--text-bg-color);
+}
+
+/* Devamını Oku: yüksekliği içeriğe göre açılır */
+.description-box {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .5s ease, visibility .5s;
+    visibility: hidden;
+}
+
+.description-box.acildi {
+    grid-template-rows: 1fr;
+    visibility: visible;
+}
+
+.description-box > div {
+    overflow: hidden;
+}
+
+.description-box p {
+    padding-top: 1.6rem;
+}
+
+.about-content .btn-box.btns {
+    width: 18rem;
+    margin: 3rem auto 0;
+}
+
+.education {
+    min-height: auto;
+}
+
+.education .heading {
+    padding-bottom: 5rem;
+}
+
+.education .education-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5rem;
+}
+
+.education-row .education-column {
+    flex: 1 1 40rem;
+
+}
+
+.education-column .title {
+    font-size: 2.5rem;
+    margin: 0 0 2.5rem 3rem;
+}
+
+.education-column .education-box {
+    border-left: .2rem solid var(--main-bg-color);
+}
+
+.education-box .education-content {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.education-box .education-content::before {
+    content: '';
+    position: absolute;
+    left: -1.1rem;
+    top: 2rem;
+    width: 2rem;
+    height: 2rem;
+    background: var(--main-bg-color);
+    border-radius: 50%;
+}
+
+.education-content .content {
+    position: relative;
+    padding: 2rem;
+    border: .2rem solid var(--main-bg-color);
+    border-radius: .6rem;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.education-content .content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--dolgu);
+    z-index: -1;
+    transition: .5s;
+
+}
+
+.education-content .content:hover::before {
+    width: 100%;
+}
+
+
+
+.education-content .content .year {
+    font-size: 1.5rem;
+    color: var(--main-bg-color);
+    padding-bottom: .5rem;
+}
+
+.education-content .content .year i {
+    padding-right: .5rem;
+}
+
+.education-content .content h3 {
+    font-size: 2rem;
+}
+
+.education-content .content p {
+    font-size: 1.6rem;
+    padding-top: .5rem;
+}
+
+
+/* Projelerim: zaman çizgisindeki kutularla aynı dil */
+.projects {
+    min-height: auto;
+}
+
+.project-row,
+.repo-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.4rem;
+}
+
+.project-row {
+    margin-top: 5rem;
+}
+
+.repo-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.projects .title {
+    font-size: 2.2rem;
+    margin: 5rem 0 2.4rem;
+}
+
+.project,
+.repo-row a,
+.repo-row .genis {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: .2rem solid var(--main-bg-color);
+    border-radius: .6rem;
+    padding: 2.8rem;
+    color: var(--text-bg-color);
+}
+
+.project::before,
+.repo-row a::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: var(--dolgu);
+    z-index: -1;
+    transition: .5s;
+}
+
+.project:hover::before,
+.repo-row a:hover::before,
+.repo-row a:focus-visible::before {
+    width: 100%;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+}
+
+.project > i {
+    font-size: 4.4rem;
+    color: var(--main-bg-color);
+}
+
+.project h3 {
+    font-size: 2.3rem;
+    margin: 1.2rem 0 .8rem;
+}
+
+.repo-row > * {
+    padding: 2rem;
+}
+
+.repo-row .genis {
+    grid-column: 1 / -1;
+    background: var(--bg-color);
+}
+
+.repo-row b {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.repo-row em {
+    display: block;
+    margin-top: .8rem;
+    font-style: normal;
+    font-size: 1.5rem;
+    color: var(--main-bg-color);
+}
+
+.skills {
+    min-height: auto;
+}
+
+.skills .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5rem;
+}
+
+.skills .skills-column {
+    flex: 1 1 40rem;
+}
+
+.skills .skills-column .title {
+
+    font-size: 2.2rem;
+    margin: 3rem 0 2rem;
+}
+
+.skills-box .skills-content {
+    position: relative;
+    border: .2rem solid var(--main-bg-color);
+    padding: 1.2rem 2rem;
+    border-radius: .5rem;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.skills-box .skills-content::before {
+    content: " ";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: var(--dolgu);
+    z-index: -1;
+    transition: .5s;
+}
+
+.skills-box .skills-content:hover::before {
+    width: 100%;
+}
+
+.skills-content .progress {
+    padding: 1rem 0;
+}
+
+.skills-content .progress h3 {
+    font-size: 1.7rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.skills-content .progress h3 span {
+    color: var(--text-bg-color);
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+
+.skills-content .progress .bar {
+    height: 2.5rem;
+    border-radius: .6rem;
+    border: .2rem solid var(--main-bg-color);
+    padding: .5rem;
+    margin: .8rem 0;
+
+}
+
+.skills-content .progress .bar span {
+    display: block;
+    height: 100%;
+    border-radius: .3rem;
+    background: var(--main-bg-color);
+}
+
+
+
+
+
+
+.contact {
+    min-height: auto;
+}
+
+.contact-mail {
+    text-align: center;
+    font-size: 1.7rem;
+    margin: 1.6rem 0 3rem;
+}
+
+.contact-mail a {
+    color: var(--main-bg-color);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.tuzak {
+    position: absolute;
+    left: -999rem;
+}
+
+.contact form [aria-invalid=true] {
+    border-color: #ff8a7a !important;
+}
+
+.durum {
+    margin-top: 2rem;
+    font-size: 1.7rem;
+    font-weight: 500;
+    min-height: 2.8rem;
+}
+
+.durum.kotu { color: #ffa79b; }
+.durum.iyi { color: #7fe3b0; }
+.durum a { color: #fff; text-decoration: underline; }
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 9%;
+    background: var(--bg-color);
+}
+
+.footer b { font-weight: 400; }
+
+.footer a {
+    display: grid;
+    place-items: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: .8rem;
+    background: var(--main-bg-color);
+    color: var(--bg-color);
+    font-size: 2.8rem;
+}
+
+.contact form {
+    max-width: 70rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact form .input-box {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.contact form .input-box .input-field {
+    position: relative;
+    width: 49%;
+    margin: .8rem 0;
+
+}
+
+
+.contact form .input-box .input-field input,
+.contact form .textarea-field textarea {
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem;
+    font-size: 1.6rem;
+    color: var(--text-bg-color);
+    background: transparent;
+    border-radius: .6rem;
+    border: .2rem solid var(--main-bg-color);
+
+
+}
+
+
+.contact form .input-box .input-field input::placeholder,
+.contact form .textarea-field textarea::placeholder {
+    color: var(--text-bg-color);
+
+}
+
+.contact form .focus {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: var(--dolgu);
+    border-radius: .6rem;
+    z-index: -1;
+    transition: .5s;
+
+}
+
+.contact form .input-box .input-field input:focus~.focus,
+.contact form .input-box .input-field input:valid:not(:placeholder-shown)~.focus,
+.contact form .textarea-field textarea:focus~.focus,
+.contact form .textarea-field textarea:valid~.focus {
+    width: 100%;
+}
+
+.contact form .textarea-field {
+    position: relative;
+    margin: .8rem 0 2.7rem;
+    display: flex;
+
+}
+
+.contact form .textarea-field textarea {
+    resize: none;
+}
+
+.contact form .btn-box {
+    justify-content: center;
+    width: 100%;
+}
+
+.btn-box .btn {
+    cursor: pointer;
+}
+
+.btn-box .btn:disabled {
+    opacity: .6;
+    cursor: progress;
+}
+
+/* Açılış ekran animasyonu  */
+
+.animate{
+    position: absolute;
+    top: 0;
+    right:0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    z-index: 98;
+}
+.logo .animate,
+.navbar .animate,
+#home .animate,
+.about .animate
+{
+    animation: showRight 1s ease forwards;
+    animation-delay: calc(.3s*var(--i));
+}
+
+
+/* Responsiv tasarım  */
+@media (max-width:1200px) {
+    html { font-size: 60%; }
+}
+
+@media (max-width:991px) {
+    section { padding: 11rem 5% 7rem; }
+    .home { padding: 0 5%; }
+    .header { padding: 2rem 5%; }
+    .footer { padding: 2rem 5%; }
+    .navbar a { margin-left: 2.4vw; }
+    .repo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width:820px) {
+    .header { background: var(--bg-color); padding-block: 1.2rem; }
+
+    #menu-icon {
+        display: grid;
+        place-items: center;
+        width: 4.8rem;
+        height: 4.8rem;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: -100%;
+        width: 100%;
+        padding: 1rem 5% 2rem;
+        background: var(--bg-color);
+        box-shadow: 0 1rem 1rem rgba(0, 0, 0, .25);
+        display: block;
+        visibility: hidden;
+        transition: .25s ease;
+    }
+
+    .navbar.active { left: 0; visibility: visible; }
+    .navbar .animate { display: none; }
+
+    .navbar a {
+        display: block;
+        font-size: 2rem;
+        margin: 0;
+        padding: 1.2rem 0;
+    }
+
+    /* Telefonda fotoğraf üstte, yazı altta */
+    .home {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 8rem;
+        padding-bottom: 4rem;
+        text-align: center;
+    }
+
+    .home-image {
+        order: -1;
+        position: relative;
+        top: auto;
+        width: 100%;
+        margin: 4rem 0;
+    }
+
+    .cerceve { width: min(72vw, 38rem); }
+    .halka { inset: -1.6rem; }
+    .rozet { width: 5.2rem; height: 5.2rem; font-size: 2.5rem; }
+    .home-content { width: 100%; }
+    .home-content .text-animate { margin-inline: auto; }
+    .home-content p { margin: 1.6rem auto 2.8rem; }
+    .home-content .btn-box { margin-inline: auto; }
+    .home-sci { position: relative; bottom: auto; margin-top: 3rem; }
+    .project-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width:560px) {
+    .home-content .text-animate h3 { font-size: 1.75rem; -webkit-text-stroke-width: .5px; }
+    .btn-box .btn { min-width: 14.5rem; }
+    .contact form .input-box .input-field { width: 100%; }
+    .repo-row { grid-template-columns: minmax(0, 1fr); }
+    .education-row .education-column,
+    .skills .skills-column { flex-basis: 100%; }
+    .skills .skills-row { gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .animate { display: none; }
+    .circle-spin,
+    .halka,
+    .home-content .text-animate h3,
+    .home-content .text-animate h3::before { animation: none !important; }
+    .home-content .text-animate h3 { background-size: 100% 100%; }
+}
+
+/* ANİMASYON */
+
+@keyframes orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes homeBgText {
+
+    0%,
+    10%,
+    100% {
+        background-size: 0 100%;
+    }
+
+    65%,
+    85% {
+        background-size: 100% 100%;
+    }
+}
+
+@keyframes homeCursorText {
+
+    0%,
+    10%,
+    100% {
+      width: 0;
+    }
+
+    65%,
+    78%,
+    85% 
+    {
+      
+        
+     width: 100%;
+     opacity: 1;
+   
+    }
+
+    75%,
+    81%{
+        opacity: 0;
+    }
+}
+
+@keyframes showRight {
+    100%{
+        width: 0;
+    }
+    
+}
