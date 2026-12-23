@@ -894,12 +894,21 @@ span {
         text-align: center;
     }
 
+    /* Telefonda önce fotoğraf görünür, yazılar hemen ardından açılır */
+    .home-image .animate { display: none; }
+
+    .logo .animate,
+    #home .animate {
+        animation-duration: .6s;
+        animation-delay: calc(.1s*(var(--i) - 1));
+    }
+
     .home-image {
         order: -1;
         position: relative;
         top: auto;
         width: 100%;
-        margin: 4rem 0;
+        margin: 3rem 0 3.4rem;
     }
 
     .cerceve { width: min(72vw, 38rem); }
